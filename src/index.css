@@ -1,0 +1,241 @@
+/* Tailwind CSS imports - warnings are normal */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Galaxy-themed cosmic design system */
+
+@layer base {
+  :root {
+    /* Core cosmic colors - ultra dark theme */
+    --background: 220 35% 1%;
+    --foreground: 280 15% 95%;
+    
+    /* Card components */
+    --card: 225 30% 3%;
+    --card-foreground: 280 15% 95%;
+    
+    /* Popover */
+    --popover: 225 30% 3%;
+    --popover-foreground: 280 15% 95%;
+    
+    /* Primary cosmic accent */
+    --primary: 280 100% 75%;
+    --primary-foreground: 220 35% 1%;
+    
+    /* Secondary nebula */
+    --secondary: 200 100% 65%;
+    --secondary-foreground: 220 35% 1%;
+    
+    /* Muted space */
+    --muted: 225 20% 8%;
+    --muted-foreground: 280 10% 75%;
+    
+    /* Accent starlight */
+    --accent: 320 100% 80%;
+    --accent-foreground: 220 35% 1%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 280 15% 95%;
+    
+    /* Borders and inputs */
+    --border: 225 25% 12%;
+    --input: 225 25% 8%;
+    --ring: 280 100% 75%;
+    
+    /* Cosmic gradients - darker */
+    --galaxy-primary: linear-gradient(135deg, hsl(280 100% 75%) 0%, hsl(320 100% 80%) 50%, hsl(200 100% 65%) 100%);
+    --galaxy-secondary: linear-gradient(45deg, hsl(220 35% 1%) 0%, hsl(225 30% 3%) 50%, hsl(220 35% 1%) 100%);
+    --nebula-glow: radial-gradient(circle at center, hsl(280 100% 75% / 0.4) 0%, transparent 70%);
+    --starfield: radial-gradient(2px 2px at 20px 30px, hsl(280 15% 95%), transparent),
+                 radial-gradient(2px 2px at 40px 70px, hsl(200 100% 80%), transparent),
+                 radial-gradient(1px 1px at 90px 40px, hsl(320 100% 85%), transparent),
+                 radial-gradient(1px 1px at 130px 80px, hsl(280 100% 90%), transparent),
+                 radial-gradient(2px 2px at 160px 30px, hsl(200 100% 75%), transparent);
+    
+    /* Animations */
+    --float-duration: 6s;
+    --pulse-duration: 3s;
+    --glow-duration: 4s;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--starfield), var(--galaxy-secondary);
+    background-size: 200px 100px, 100% 100%;
+    animation: starfield-drift 120s linear infinite;
+  }
+}
+
+@layer components {
+  .galaxy-background {
+    background: var(--starfield), var(--galaxy-secondary);
+    background-size: 200px 100px, 100% 100%;
+    animation: starfield-drift 120s linear infinite;
+  }
+
+  .nebula-glow {
+    position: relative;
+  }
+
+  .nebula-glow::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: var(--nebula-glow);
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    animation: nebula-pulse var(--glow-duration) ease-in-out infinite alternate;
+  }
+
+  .cosmic-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50;
+    background: linear-gradient(135deg, hsl(var(--card) / 0.8) 0%, hsl(var(--card) / 0.4) 100%);
+    box-shadow: 0 8px 32px hsl(var(--primary) / 0.1);
+  }
+
+  .float-animation {
+    animation: cosmic-float var(--float-duration) ease-in-out infinite;
+  }
+
+  .pulse-glow {
+    animation: cosmic-pulse var(--pulse-duration) ease-in-out infinite;
+  }
+
+  .sound-wave-container {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: end;
+    gap: 6px;
+    opacity: 0.6;
+  }
+
+  .sound-wave {
+    width: 6px;
+    background: linear-gradient(to top, hsl(var(--primary)), hsl(var(--accent)));
+    border-radius: 3px;
+    animation: wave-pulse 1.8s ease-in-out infinite;
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+  }
+
+  .sound-wave:nth-child(1) {
+    height: 50px;
+    animation-delay: 0s;
+  }
+
+  .sound-wave:nth-child(2) {
+    height: 80px;
+    animation-delay: 0.3s;
+  }
+
+  .sound-wave:nth-child(3) {
+    height: 45px;
+    animation-delay: 0.6s;
+  }
+}
+
+@keyframes starfield-drift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 200px 100px, 0 0; }
+}
+
+@keyframes cosmic-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(1deg); }
+}
+
+@keyframes cosmic-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes nebula-pulse {
+  0% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.8); }
+  100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+@keyframes wave-pulse {
+  0%, 100% { 
+    transform: scaleY(0.5);
+    opacity: 0.7;
+  }
+  50% { 
+    transform: scaleY(1.5);
+    opacity: 1;
+  }
+}
